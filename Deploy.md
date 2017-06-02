@@ -53,3 +53,40 @@ Basically, the image tag is associated with the branch where the `Singularity` f
  - the user doesn't need to specify anything special (like the file name or location)
 
 For the Singularity Registry that we are developing, there will likely be more programmatic access, and integration with more types of webhooks.
+
+## Naming your Container
+By default, your container will be named with the format `<username>-<container>-<branch>.img`. The file is stored compressed, and decompressed when you pull it. If you anticipate serving multiple versions of your image, you might want a custom name. Singularity Hub supports naming images by hash, commit, or a custom name.
+
+### Name by Hash
+To name your image by it's md5sum content hash, you can do the following:
+
+```
+singularity pull --hash shub://vsoch/hello-world
+Progress |===================================| 100.0% 
+Done. Container is at: ./0a25c3e72619acd51e9ebe3753c46ec3.img
+```
+
+Is it really the hash?
+
+```
+md5sum 0a25c3e72619acd51e9ebe3753c46ec3.img
+0a25c3e72619acd51e9ebe3753c46ec3  0a25c3e72619acd51e9ebe3753c46ec3.img
+```
+
+### Name by Commit
+You can also name by the Github commit, which is nice to go back and find it again.
+
+```
+singularity pull --commit shub://vsoch/hello-world
+Progress |===================================| 100.0% 
+Done. Container is at: ./e279432e6d3962777bb7b5e8d54f30f4347d867e.img
+```
+
+### Custom name
+Finally, you just might want to name it something entirely different. You can do that with `--name`:
+
+```
+singularity pull --name meatballs.img shub://vsoch/hello-world
+Progress |===================================| 100.0% 
+Done. Container is at: ./meatballs.img
+```
