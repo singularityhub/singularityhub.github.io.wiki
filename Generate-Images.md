@@ -2,8 +2,8 @@
 
 Singularity Hub builds your [Singularity](http://singularity.lbl.gov/) containers from a build specification - a file named "Singularity" that is used to [bootstrap a container](http://singularity.lbl.gov/bootstrap-image). Singularity Hub makes this build process easy, without requiring transferring files or having sudo permissions on your part. You simply need to write a build file, put it in a Github repo, and then connect that repo to your account. Each time that you push, a new container will be generated in Singularity Hub for you to retrieve programatically from any command line. Each branch of your repo is considered a different tag of your image, and each tag can have multiple versions (commits). Let's take a look at the general workflow for doing this. Here we have a repo with a Singularity build file:
 
+`Singularity`
 ```bash
-$ cat Singularity  
 BootStrap:docker  
 From:ubuntu:latest  
 
@@ -41,16 +41,16 @@ git push origin master
 
 Then you should log in to Singularity Hub with your Github account, and [add the repository](https://singularity-hub.org/collections/new). A collection of builds, a Container Collection, is associated with a single repository.
 
-![singularity-select-repo](https://singularity-hub.org/static/img/docs/container-build.png)
+[[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/container-build.png]]
 
 To trigger the build, you simply need to push to your repository, and it will happen automatically. If you want different tags for an image, then simply push a new branch. If you want different versions for a tag, push the equivalent branch, and the version is the commit. The "latest" tag for your repository is always associated with the most recent commit from master. Within your container collection you have have many tags and versions, each available programatically from the command line, and for interactive viewing from the browser
 
-![](https://singularity-hub.org/static/img/docs/container-builds.png)  
+[[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/container-builds.png]]
 
 ### Customizing and Updating your Builder
 There are a few important variables that you can change the default settings for. When we update the builders on Singularity Hub (for example, when a new version is released) all new collections will use the latest builder, by default. However, collections that are already existing will not be updated automatically, as this may not be your preference. Thus, you will want to select `EDIT BUILDER` (see in the image above) to come to this screen:
 
-![](https://singularity-hub.org/static/img/docs/edit_container_builds.png)
+[[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/edit-container-builds.png]]
 
 Here you can change many options:
 *   **Builder**: By default, we use an Ubuntu 16.04 image with debootstrap and yum installed, and Singularity 2.3. You can change that in this view. We currently provide the builders, and if you find none are suitable, please [submit an issue](https://github.com/singularityhub/singularityhub.github.io/issues/new) and we will figure out a solution right away! 
