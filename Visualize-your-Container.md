@@ -2,7 +2,7 @@
 
 Singularity Hub generates views for you to interactively explore the guts of your container, if you click the of the container.
 
-![](img/container-tree.png)
+[[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/container-build.png]]
 
 ### See Your Builds
 
