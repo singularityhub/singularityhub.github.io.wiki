@@ -4,7 +4,7 @@ This is the official user guide for [singularity-hub.org](https://singularity-hu
 
  - [Generate](Generate-Images): How to connect to Github and create automatic builds for your containers.
  - [Visualize](Visualize-your-Container): Use Singularity Hub and command line tools to see the guts of your container.
- - [Deploy](Deploy): Use the Singularity software to run, shell, and use your containers from Singularity Hub.
+ - [Deploy](Deploy): Use the Singularity software to use your containers from Singularity Hub.
  - [Share](Share-Containers): Share your containers via social media, and upload asciicasts to distribute.
 
 
