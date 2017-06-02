@@ -48,7 +48,7 @@ To trigger the build, you simply need to push to your repository, and it will ha
 ![](https://singularity-hub.org/static/img/docs/container-builds.png)  
 
 ### Customizing and Updating your Builder
-There are a few important variables that you can change the default settings for. When we update the builders on Singularity Hub (for example, when a new version is released) all new collections will use the latest builder, by default. However, collections that are already existed will not be updated automatically, as this may not be your preference. Thus, you will want to select `EDIT BUILDER` (see in the image above) to come to this screen:
+There are a few important variables that you can change the default settings for. When we update the builders on Singularity Hub (for example, when a new version is released) all new collections will use the latest builder, by default. However, collections that are already existing will not be updated automatically, as this may not be your preference. Thus, you will want to select `EDIT BUILDER` (see in the image above) to come to this screen:
 
 ![](https://singularity-hub.org/static/img/docs/edit_container_builds.png)
 
