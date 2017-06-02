@@ -50,7 +50,7 @@ To trigger the build, you simply need to push to your repository, and it will ha
 ### Customizing and Updating your Builder
 There are a few important variables that you can change the default settings for. When we update the builders on Singularity Hub (for example, when a new version is released) all new collections will use the latest builder, by default. However, collections that are already existing will not be updated automatically, as this may not be your preference. Thus, you will want to select `EDIT BUILDER` (see in the image above) to come to this screen:
 
-[[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/edit-container-builds.png]]
+[[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/edit_container_builds.png]]
 
 Here you can change many options:
 *   **Builder**: By default, we use an Ubuntu 16.04 image with debootstrap and yum installed, and Singularity 2.3. You can change that in this view. We currently provide the builders, and if you find none are suitable, please [submit an issue](https://github.com/singularityhub/singularityhub.github.io/issues/new) and we will figure out a solution right away! 
