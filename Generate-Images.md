@@ -29,6 +29,9 @@ apt-get install vim
 echo "Kibbles and bits, but really more bits."  
 ```
 
+### Add Tests
+Singularity Hub will do a basic test to see if your container runs a command to list files. This test will return that the bootstrap is successful given a return code 0, and this is the approach that we must take to support a wide variety of containers with different OS inside. However, you can imagine cases where a container might have an otherwise working OS, but perhaps run out of room extracting some data and erroneously report as correct. For this reason, we encourage you to write your own [tests for your container](http://singularity.lbl.gov/docs-bootstrap#test) to be sure that everything works as you would expect. If these tests don't pass, the build will fail as you would want. On the other hand, if you want the build to appear successful so you can pull and inspect the container, you can remove these tests.
+
 ### Building your Container
 
 I would add this file to one of my Github repos, and push to Github.
