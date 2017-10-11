@@ -30,6 +30,15 @@ shub://vsoch/hello-world:tag@commit
 **Latest**
 Latest is a tag that you aren't allowed to freeze. It doesn't really make sense.
 
+## Deployment Options
+With version 1.0, you had one option - to build on each commit or disable entirely. This new version provides several options:
+
+**automatic**: is the default and previously used option. All commits are assessed for new recipes, and then a new container is built for the commit. Previous containers with the same unique resource identifier (e.g. `vsoch/hello-world:pasta`) that are *not* frozen are re-created. New containers are created given a found frozen container. Conflicts with recipe names in the same repository are resolved by the date of the most recent file. You have the ability to re-trigger any build given that a build parameter has been changed (e.g., debug mode on).
+
+**deployment**: If you use continuous integration to test and then issue a deployment commit, Singularity Hub (when using this option) will only build containers that have the deployment status. All other commits are ignored.
+
+**manual**: If you preference is to connect the repository and manually trigger builds, this is now possible. To deploy manually, the automatic building is disabled.
+
 ## Cloud Space
 We are proud to announce support from Google for a new Singularity Hub cloud space! This will hopefully mean better integration with tools to do cool things with your containers. It also means a substantial amount of work with regard to the infrastructure, broadly including the following:
 
