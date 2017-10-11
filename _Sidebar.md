@@ -1,1 +1,6 @@
- - [Release Notes](release-notes)
+ - User Guide
+   - [Generate](Build-A-Container): How to connect to Github and create automatic builds for your containers.
+   - [Visualize](Visualize-your-Container): Use Singularity Hub and command line tools to see the guts of your container.
+   - [Deploy](Deploy): Use the Singularity software to use your containers from Singularity Hub.
+   - [Share](Share-Containers): Share your containers via social media, and upload asciicasts to distribute.
+ - [Release Notes](Release-Notes)
