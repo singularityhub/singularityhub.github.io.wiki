@@ -17,7 +17,7 @@ ___
 ## Meet the Builders
 We deploy instances on Google Cloud, our "builders" on demand to build your image. Each builder performs the build in a secure environment, and can be used in different ways! You can [read more about the buildes](Meet-Builders), or continue to learn about your building options.
 
- - [Automated BUild](Automated-Build): build containers automatically from Github commits
+ - [Automated Build](Automated-Build): build containers automatically from Github commits
  - [Manual Build](Manual-Build): Only build when you issue the command.
  - [Deployment Build](Deployment-Build): Triggered only by a deployment from Github.
 
