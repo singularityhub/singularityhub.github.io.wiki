@@ -1,7 +1,8 @@
 Welcome to the Singularity Hub Wiki!
 
 ## News
-We are preparing for the release of Singularity Hub v2.0, see [Release Notes](Release Notes) for updates. If you are a current user, you will receive notification about how to migrate your current collections.
+Singularity 2.4 is released, and we are ready to migrate and looking to [know your preferences](https://goo.gl/forms/YXRuq2bbgFaFUsw13) for containers that you would like migrated. If your preference is for more efficient squashfs images and efficient transfer, then no need to take any action! See the [Release Notes](Release-Notes) and we will notify you when the new version is ready.
+___
 
 ## Getting Started
 This is the official user guide for [singularity-hub.org](https://singularity-hub.org), providing more detail on how to build, manage, and deploy your images. 
@@ -14,7 +15,7 @@ This is the official user guide for [singularity-hub.org](https://singularity-hu
 ___
 
 ## Meet the Builders
-We deploy instances on Google Cloud, our "builders" on demand to build your image. Each builder performs the build in a secure environment, and can be used in different ways! You can [read more about the buildes](Meet-Builders), or continue to learn about build options.
+We deploy instances on Google Cloud, our "builders" on demand to build your image. Each builder performs the build in a secure environment, and can be used in different ways! You can [read more about the buildes](Meet-Builders), or continue to learn about your building options.
 
  - [Automated BUild](Automated-Build): build containers automatically from Github commits
  - [Manual Build](Manual-Build): Only build when you issue the command.
