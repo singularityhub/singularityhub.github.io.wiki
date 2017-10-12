@@ -12,10 +12,6 @@ This is the official user guide for [singularity-hub.org](https://singularity-hu
  - [Share](Share-Containers): Share your containers via social media, and upload asciicasts to distribute.
 
 
-<br>
-[[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/robot_package.png]]
-
-
 ## Meet the Builders
 We deploy instances on Google Cloud, our "builders" on demand to build your image. Each builder performs the build in a secure environment, and can be used in different ways! You can [read more about the buildes](Meet-Builders), or continue to learn about build options.
 
@@ -23,3 +19,6 @@ We deploy instances on Google Cloud, our "builders" on demand to build your imag
  - [Manual Build](Manual-Build): Only build when you issue the command.
  - [Deployment Build](Deployment-Build): Triggered only by a deployment from Github.
 
+
+<br>
+[[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/robot_package.png]]
