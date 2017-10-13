@@ -1,4 +1,4 @@
-## The Singularity Recipe
+# The Singularity Recipe
 
 Singularity Hub builds your [Singularity](http://singularity.lbl.gov/) containers from a build specification - a file named "Singularity" that is used to [build a container](http://singularity.lbl.gov/docs-build). We call this recipe the [Singularity Recipe](http://singularity.lbl.gov/docs-recipes). Singularity Hub makes this build process easy, without requiring transferring files or having superuser permissions on your part. You simply need to write a Singularity Recipe, put it in a Github repository, and then connect that repository to your account. Each repository maps to what Singularity calls a Container Collection, and in this collection you can maintain different tagged versions of your container build. Each time that you push, Singularity Hub will scan its contents for updated recipe files, and one or more new containers will be built by our [builders](Meet-Builders). Once the build is done, you can use the Singularity software to [retrieve your containers}(http://singularity.lbl.gov/docs-pull) from any command line. Let's take a look at the general workflow for doing this. Here we have a small repository with a Singularity Recipe:
 
@@ -27,10 +27,30 @@ echo "RoooAAAAR" >> /code/rawr.sh
 chmod u+x /code/rawr.sh  
 ```
 
-### Naming Recipes
+## Naming Recipes
 **How should I name my Singularity Recipe Files?**
-You should name them with an extension that indicates a tag of your choice, or none to default to latest.
+You should name them with an extension that indicates a tag of your choice, or none to default to latest. The extension of the Singularity file is your tag for your container, meaning that a single repository can serve multiple container builds! For example, for username `vsoch` and Github repository `hello-world`:
 
+
+```
+[user]/[repository]
+vsoch/hello-world/                  <--- collection vsoch/hello-world
+
+             .git/   
+             science/                  
+                  subfolder/             
+                        Singularity       <--- vsoch/hello-world:latest
+                        Singularity.gpu   <--- vsoch/hello-world:gpu
+
+             fruits/                     
+                  tomatoes/
+                        Singularity.avocado       <--- vsoch/hello-world:avocado
+                        Singularity.tomato        <--- vsoch/hello-world:tomato
+```
+
+Notice how the folder hierarchy doesn't matter. Recipes are found recursively, and we look for all Singularity files to build. The tags come by way of the extension of the Singularity files. If a user has a repeat tag, then the file with more recent changes (timestamp) is built. Only Singularity files that have been changed since the last commit will be built with [Automatic Building](Automatic-Build) in this fashion. If you want to go back int time to a particular commit, you should use a [Manual Build](Manual-Build). This means that if your push to Github has 10 changed Singularity recipe files, all 10 will be added to the queue to build, and your collection is allowed one active build at a time.
+
+## A More Detailed Example
 The most basic thing you can do is have one recipe in your repository, the file `Singularity` mentioned above that will build one container on your master branch. Without providing an extension, this assumes a tag of `latest`, and so you given a username `vsoch` and repository `hello-world`, you would be building the image `shub://vsoch/hello-world:latest`. It also means that, if you are to create a *second* Singularity file anywhere in the repository:
 
 ```
