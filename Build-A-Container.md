@@ -54,21 +54,25 @@ Notice how the folder hierarchy doesn't matter. Recipes are found recursively, a
 The most basic thing you can do is have one recipe in your repository, the file `Singularity` mentioned above that will build one container on your master branch. Without providing an extension, this assumes a tag of `latest`, and so you given a username `vsoch` and repository `hello-world`, you would be building the image `shub://vsoch/hello-world:latest`. It also means that, if you are to create a *second* Singularity file anywhere in the repository:
 
 ```
-Singularity
-subfolder/Singularity
+hello-world/
+         Singularity        <--- shub://vsoch/hello-world:latest
+         subfolder/
+              Singularity  <--- shub://vsoch/hello-world:latest
 ```
-these two files are associated with the same unique resource identifier, and Singularity Hub will build the most recent. The folder organization doesn't matter. However, if we create a second file with an extension to indicate a tag:
+these two files are associated with the same unique resource identifier, and Singularity Hub will build the most recent. The file that was used is captured in the build metadata. The folder organization doesn't matter. However, if we create a second file with an extension to indicate a tag:
 
 ```
-Singularity
-subfolder/Singularity.tag
+hello-world/
+         Singularity           <--- shub://vsoch/hello-world:latest
+         subfolder/
+              Singularity.tag  <--- shub://vsoch/hello-world:tag
 ```
 
 Then two images will be built, `shub://vsoch/hello-world:latest` and `shub://vsoch/hello-world:tag`. Thus:
 
 > it's recommended practice to have uniquely named recipe files, each starting with "Singularity" with an extension to indicate a tag.
 
-## Building your Container
+# Building your Container
 
 I would add this file to one of my Github repositories, and push to Github.
 
