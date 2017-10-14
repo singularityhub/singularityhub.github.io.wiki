@@ -1,11 +1,11 @@
 # Singularity Hub v2.0
-This release will follow the official release of Singularity 2.4. Changes include the following (some still under testing and development).
+This release will follow the official release of Singularity 2.4. Changes include the following, and we encourage you to report issues when found.
 
 ## Container Collections
-**Singularity recipes** As was requested by many, this new version will support multiple container recipes in a repository. The location of the recipes is not important, but rather, the naming of the files. All files that start with `Singularity` will be found recursively. 
+**Singularity recipes** As was requested by many, this new version will support multiple container recipes in a repository. The location of the recipes is not important, but rather, the naming of the files. All files that start with `Singularity` will be found recursively. See [Singularity Recipes](https://github.com/singularityhub/singularityhub.github.io/wiki/Build-A-Container#naming-recipes) for more details.
 
 **Branches**
-Branches are no longer the way to specify a tag. As before, you can add and remove branches from building in your container collection, and while you can easily find the branch with the final container metadata, the branch is not relevant for the container's unique resource identifier. In other words, don't expect to serve two equivalently named images from different branches. Thus, as best practice, we recommend that you build from fewer (or just master) or a production branch to not create confusion.
+Branches are no longer the way to specify a tag. The recommended usage for a branch is to distinguish between development commits and production commits. For example, if I tell Singularity Hub to only build from master (typically production), my pushes to `feature-1` won't be built until merged into master. So as before, you can add and remove branches from building in your container collection, and retrospectively you can easily find the branch that was used with the final container metadata. However, the branch is not relevant for the container's unique resource identifier. In other words, don't expect to serve two equivalently named images from different branches. We recommend that you build from fewer (or just master) or a production branch to not create confusion.
 
 **Tags**
 The extension of the Singularity Recipe file (e.g., `Singularity.tag`) corresponds now to the tag. A `Singularity` file without a tag is considered latest. For example, given a repository named `hello-world` under user `vsoch`, all of these "different" files will be considered to specify building the container with uri `shub://vsoch/hello-world:latest`:
