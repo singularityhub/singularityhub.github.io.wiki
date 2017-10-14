@@ -31,7 +31,9 @@ Singularity.gpu   <-- vsoch/hello-world:gpu
 
 By default, we build from the `master` branch when you first connect your repository, and if you want to add another branch to build, you can do this in your collection view:
 
-[[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/collection-branches.png]]
+```
+Collection --> Settings --> Edit Branches
+```
 
 You can then turn on (and off) branches to build. This is also helpful if you want to disable a branch for building, while testing, or something like that:
 
