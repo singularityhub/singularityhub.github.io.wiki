@@ -64,7 +64,7 @@ In summary:
 - container builds have a maximum build time of 2 hours, and then are killed (@cclerget).
 - unfrozen containers can be rebuilt (@anderbubble) with a trigger (@TormodLandet)
 - containers can be frozen for controlled release tagging (@sven1103)
-- Github permissions only ask for what is needed, writable webhooks (thanks @olifre)
+- Github permissions only ask for what is needed, writable webhooks (thanks @olifre). For those that want private repos, this extra level can be selected at login time.
 - improved search interface to search over collections, container tags, labels, and apps
 - supplementary material for collections can include asciinema, youtube, or external documentation links
 
