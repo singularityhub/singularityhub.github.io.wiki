@@ -68,4 +68,4 @@ In summary:
 - improved search interface to search over collections, container tags, labels, and apps
 - supplementary material for collections can include asciinema, youtube, or external documentation links
 
-![img/demos/video.png](img/demos/video.png)
+![img/demos/video.png](https://github.com/singularityhub/singularityhub.github.io/blob/master/img/demos/video.png?raw=true)
