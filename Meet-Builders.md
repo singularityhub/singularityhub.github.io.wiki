@@ -1,6 +1,6 @@
 > Hi there, I'm one of the Singularity Hub robots! I'm here to help build your containers.
 
-___
+
 [[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/robot_package.png]]
 ___
 
