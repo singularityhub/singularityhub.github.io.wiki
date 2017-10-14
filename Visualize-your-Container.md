@@ -29,3 +29,8 @@ We have added a new view, developed for Singularity Registry, to compare sizes o
 You can also see a nightly generated tree of the same collections. You can also select two containers, and generate those same views to show similarities and differences, and this is done by saving containers as you browse around the site. The saved containers box will pop up automatically when you add containers to it, and is always available via the in the bottom left. Currently, Singularity Hub has functions that support comparison of two containers, which you can select:
 
 [[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/containers/box.png]]
+
+And as before, you can interactively explore the container contents. The example below shows that we have also adjusted the layout to account for deeper levels.
+
+[[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/containers/tree.png]]
+
