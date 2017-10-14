@@ -1,11 +1,11 @@
 # Singularity Hub v2.0
-This release will follow the official release of Singularity 2.4. Changes include the following, and we encourage you to report issues when found.
+This release will follow the official release of Singularity 2.4. Changes include the following, and we encourage you to [report issues](https://github.com/singularityhub/singularityhub.github.io/issues) when found.
 
 ## Container Collections
 **Singularity recipes** As was requested by many, this new version will support multiple container recipes in a repository. The location of the recipes is not important, but rather, the naming of the files. All files that start with `Singularity` will be found recursively. See [Singularity Recipes](https://github.com/singularityhub/singularityhub.github.io/wiki/Build-A-Container#naming-recipes) for more details.
 
 **Branches**
-Branches are no longer the way to specify a tag. The recommended usage for a branch is to distinguish between development commits and production commits. For example, if I tell Singularity Hub to only build from master (typically production), my pushes to `feature-1` won't be built until merged into master. So as before, you can add and remove branches from building in your container collection, and retrospectively you can easily find the branch that was used with the final container metadata. However, the branch is not relevant for the container's unique resource identifier. In other words, don't expect to serve two equivalently named images from different branches. We recommend that you build from fewer (or just master) or a production branch to not create confusion.
+Branches are no longer the way to specify a tag. The recommended usage for a branch is to distinguish between development commits and production commits, meaning that Singularity Hub is only instructed to build for your production branch. For example, if I tell Singularity Hub to only build from master (typically production), my pushes to `feature-1` won't be built until merged into master. So as before, you can add and remove branches from building in your container collection, and retrospectively you can easily find the branch that was used with the final container metadata. However, the branch is not relevant for the container's unique resource identifier. In other words, don't expect to serve two equivalently named images from different branches. We recommend that you build from fewer (or just master) or a production branch to not create confusion.
 
 **Tags**
 The extension of the Singularity Recipe file (e.g., `Singularity.tag`) corresponds now to the tag. A `Singularity` file without a tag is considered latest. For example, given a repository named `hello-world` under user `vsoch`, all of these "different" files will be considered to specify building the container with uri `shub://vsoch/hello-world:latest`:
@@ -21,14 +21,11 @@ hello-world/
 If you have conflicts in terms of names in the same repository, **the file that is newest is used to build the image** Thus, it is suggested best practice to not have repeated files.
 
 **Container Freezes**
-The current Singularity Hub would build a new container for every commit, and save it regardless of your good (or poor) container cleanup hygiene. To add a level of explicitness to container builds, the default for a container is now to be ephemeral - meaning if I push the same URI twice, it will over-ride the first container. But never fear! Singularity Hub is importantly focused on reproducibility, so you have the ability now to "FREEZE" individual containers from your container collection view. Given a frozen container, a subsequent build will not override the container, but will create a new container with the updated commit. The frozen container is then best references with it's complete address, eg:
+The first version of Singularity Hub would build a new container for every commit, and save it regardless of your good (or poor) container hygiene. To add a level of explicitness to container creation, the default for a container is now to be ephemeral - meaning if I push the same URI twice, the new push will over-ride the first container. However, this does not impact your ability to build and maintain as many versions are important. For reproducibility you have the ability to "FREEZE" individual containers from your container collection view. Given a frozen container, a subsequent build will not override the container, but will create a new container with the updated commit. The frozen container is then best referenced with it's complete address, eg:
 
 ```
 shub://vsoch/hello-world:tag@commit
 ```
-
-**Latest**
-Latest is a tag that you aren't allowed to freeze. It doesn't really make sense.
 
 ## Deployment Options
 With version 1.0, you had one option - to build on each commit or disable entirely. This new version provides several options:
@@ -49,9 +46,9 @@ We are proud to announce support from Google for a new Singularity Hub cloud spa
 **Usage and Favorites**
 Metrics are important!  To better track container usage, a complete log of downloads via the API is kept, so you can easily see how many requests have been issued to use your containers. To assess favorites, we now give each collection a star, and as a user you can star your favorite.
 
-More coming soon! I need to eat dinner.
-
 **Apps**
+With Singularity 2.4 we introduced [Standard Container Integration Format](https://github.com/containers-ftw/SCI-F/) apps, or another level of modularity internal to the container to allow for multiple entrypoints and modular environments. Apps are now fully integrated into Singularity Hub, so if you build a container with them, they will be discovered.
 
 **Container Size Treemap**
+With Singularity Hub 2.0 we are adding a view to show a robust treemap to compare relative size of container collections across the Hub. This is marginally for fun, and importantly is a reminder to developers that the size of the container is an important (and commonly overlooked) factor.
 
