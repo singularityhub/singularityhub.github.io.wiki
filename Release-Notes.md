@@ -68,4 +68,4 @@ In summary:
 - improved search interface to search over collections, container tags, labels, and apps
 - supplementary material for collections can include asciinema, youtube, or external documentation links
 
-![img/demos/video.png](https://github.com/singularityhub/singularityhub.github.io/blob/master/img/demos/video.png?raw=true)
+Please [post an issue](https://www.github.com/singularityhub/singularityhub.github.io) if you have questions or concerns! I've (@vsoch) put a lot of heart into making this a useful tool for the Singularity community, and want to hear your feedback.
