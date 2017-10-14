@@ -47,8 +47,25 @@ We are proud to announce support from Google for a new Singularity Hub cloud spa
 Metrics are important!  To better track container usage, a complete log of downloads via the API is kept, so you can easily see how many requests have been issued to use your containers. To assess favorites, we now give each collection a star, and as a user you can star your favorite.
 
 **Apps**
-With Singularity 2.4 we introduced [Standard Container Integration Format](https://github.com/containers-ftw/SCI-F/) apps, or another level of modularity internal to the container to allow for multiple entrypoints and modular environments. Apps are now fully integrated into Singularity Hub, so if you build a container with them, they will be discovered.
+With Singularity 2.4 we introduced [Standard Container Integration Format](http://containers-ftw.org/SCI-F/) apps, or another level of modularity internal to the container to allow for multiple entrypoints and modular environments. Apps are now fully integrated into Singularity Hub, so if you build a container with them, they will be discovered.
 
 **Container Size Treemap**
 With Singularity Hub 2.0 we are adding a view to show a robust treemap to compare relative size of container collections across the Hub. This is marginally for fun, and importantly is a reminder to developers that the size of the container is an important (and commonly overlooked) factor.
 
+## Container Queue
+You are still limited to one running build for your collection queue, and five pending and or running jobs. This fits most of our user's use cases, and if you have a need to build at scale we recommend you check out deploying a [Singularity Registry](https://singularityhub.github.io/sregistry).
+
+## Summary and Minor Details
+In summary:
+
+- build logs are now download-able (thanks @yarikoptic)
+- a single repository hosts multiple container builds, without needing to touch branches (@markeganfuller)
+- container usage instructions are easier to find, with the collection (thanks @HenrikBengtsson)
+- container builds have a maximum build time of 2 hours, and then are killed (@cclerget).
+- unfrozen containers can be rebuilt (@anderbubble) with a trigger (@TormodLandet)
+- containers can be frozen for controlled release tagging (@sven1103)
+- Github permissions only ask for what is needed, writable webhooks (thanks @olifre)
+- improved search interface to search over collections, container tags, labels, and apps
+- supplementary material for collections can include asciinema, youtube, or external documentation links
+
+![img/demos/video.png](img/demos/video.png)
