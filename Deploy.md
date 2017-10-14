@@ -1,21 +1,35 @@
 ## Singularity Commands
 
-Deploying your workflow on the command line is as simple as using [the Singularity software](http://singularity.lbl.gov). In one line, we can run, shell into, or pull our image from Singularity Hub:
+Deploying your workflow on the command line is as simple as using [the Singularity software](http://singularity.lbl.gov). In one line, we can interact with an image directly from Singularity Hub:
 
 ```bash
-singularity shell shub://vsoch/singularity-images
-singularity run shub://vsoch/singularity-images
-singularity pull shub://vsoch/singularity-images
+singularity shell shub://vsoch/hello-world
+singularity run shub://vsoch/hello-world
+singularity pull shub://vsoch/hello-world
+singularity exec shub://vsoch/hello-world ls /
 ```
 
-We currently do not support importing entire images (we don't do layers like Docker, these are full blown images). You can also pull your image via it's unique id, although this is a less intuitive use case:
+As of Singularity 2.4, you can also use a Singularity Hub image as your Build base. This would be the header of your Singularity Recipe:
 
 ```
-singularity pull shub://53
+From: vsoch/hello-world
+Bootstrap: shub
+```
+and then given your `Singularity` Recipe file (above), you would build as follows:
+
+```
+sudo singularity build container.simg Singularity
 ```
 
 ## Tags and Branches
-Remember that a single Github repository is called a "Collection," and is associated with multiple container builds, one per commit to be exact. By default, we build from the `master` branch when you first connect your repository, and if you want to add another branch to build, you can do this in your collection view:
+Remember that a single Github repository is called a "Collection," and is associated with multiple container builds, and there can be more than one build per commit if more than one Singularity Recipe are present with different extensions, each indicating a tag:
+
+```
+Singularity       <-- vsoch/hello-world:latest
+Singularity.gpu   <-- vsoch/hello-world:gpu
+```
+
+By default, we build from the `master` branch when you first connect your repository, and if you want to add another branch to build, you can do this in your collection view:
 
 [[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/collection-branches.png]]
 
@@ -23,36 +37,32 @@ You can then turn on (and off) branches to build. This is also helpful if you wa
 
 [[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/collection-branches-details.png]]
 
-When you need to reference a branch from the command line using the singularity software, you would use the `shub://` uri prefix. By default, when we don't specify anything, we will pull the `latest`, which means the most recent build across branches. This may not be master.
+Branches are a useful way for allowing automated building without having building happen for every single commit. If you have your production branch enabled for building, it will only build final images when you commit to it.
+
+## Examples
+Let's look at a few examples for different ways we can pull images. The first generic pull will retrieve the container with the most recent modified date, across the collection:
 
 ```
-singularity pull shub://vsoch/singularity-images
+singularity pull shub://vsoch/hello-world
+singularity pull shub://doc.fish/vsoch/hello-world
 Progress |===================================| 100.0% 
-Done. Container is at: ./vsoch-singularity-images-master.img
+Done. Container is at: ./vsoch-hello-world-master.simg
 ```
-This call is equivalent to:
+Notice that even though branch isn't relevant for the uri, it's represented and known. If I want to retrieve the last modified (most recent) version of a specific tag:
 
 ```
-singularity pull shub://vsoch/singularity-images:latest
+singularity pull shub://vsoch/singularity-images:apps
 Progress |===================================| 100.0% 
-Done. Container is at: ./vsoch-singularity-images-master.img
 ```
 
-You can ask to pull a different branch, for example:
+You can also pull a particular commit or image hash, if you know it:
 
 ```
-singularity pull shub://vsoch/singularity-images:mongo
+singularity pull shub://vsoch/singularity-images:apps@9dccc60594c691c861b37d458d3e284b2f6923ea
 Progress |===================================| 100.0% 
-Done. Container is at: ./vsoch-singularity-images-mongo.img
 ```
 
-Basically, the image tag is associated with the branch where the `Singularity` file is located, at it's root. This is a simple strategy that optimizes for the following:
-
- - one commit is associated with one Singularity file, and one container
- - if Singularity Hub explodes, we can rebuild the entire thing without any extra information about "where in the repo" and "what is the file called"
- - the user doesn't need to specify anything special (like the file name or location)
-
-For the Singularity Registry that we are developing, there will likely be more programmatic access, and integration with more types of webhooks.
+**Note from @vsoch - currently developing this API endpoint and there are still a few kinks**
 
 ## Naming your Container
 By default, your container will be named with the format `<username>-<container>-<branch>.img`. The file is stored compressed, and decompressed when you pull it. If you anticipate serving multiple versions of your image, you might want a custom name. Singularity Hub supports naming images by hash, commit, or a custom name.
