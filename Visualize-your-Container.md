@@ -1,8 +1,6 @@
-## Look Inside your Container
-
 Singularity Hub generates views for you to interactively explore the guts of your container.
 
-### See Your Builds
+# Builds
 Singularity provides each container build with a details view that includes the build specification file, along with calculated metrics and renderings of the build process and container contents. You are allowed one private build, and can disable your Github pushes from building at any time with <button class="btn btn-xs btn-default" disabled="">Disable</button>.
 
 [[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/containers/description.png]]
@@ -23,9 +21,11 @@ The container metadata also preserves the counts of files based on extension typ
 All of these functions are available for use on your local machine using our software [singularity-python](https://www.github.com/singularityware/singularity-python), and data is also available programatically via our [API](https://www.singularity-hub.org/api).
 
 
-### Compare Containers
+# Compare
+We have added a new view, developed for Singularity Registry, to compare sizes of contained collections across Singularity Hub:
 
-You can also select two containers, and generate those same views to show similarities and differences, and this is done by adding containers to your "Container Snackbox" with the buttons associated with containers around the site. The Snackbox will pop up automatically when you add containers to it, and is always available via the in the bottom left. Currently, Singularity Hub has functions that support comparison of two containers, which you can select from the Snackbox:
+[[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/sizes.png]]
 
+You can also see a nightly generated tree of the same collections. You can also select two containers, and generate those same views to show similarities and differences, and this is done by saving containers as you browse around the site. The saved containers box will pop up automatically when you add containers to it, and is always available via the in the bottom left. Currently, Singularity Hub has functions that support comparison of two containers, which you can select:
 
-[[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/container-snackbox.png]]
+[[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/containers/box.png]]
