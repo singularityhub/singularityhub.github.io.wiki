@@ -64,29 +64,50 @@ singularity pull shub://vsoch/singularity-images:apps@9dccc60594c691c861b37d458d
 Progress |===================================| 100.0% 
 ```
 
-**Note from @vsoch - currently developing this API endpoint and there are still a few kinks**
+## Order of Operations
+Singularity Hub allows some flexibility in asking for containers. It takes the following order of operations into account:
+
+ 1. **shub://vsoch/hello-world** Is the most general query, and returns the most recent image for the collection. This coincides with the tag `latest`. 
+ 2. **shub://vsoch/hello-world:<tag>** means that you want a particular tag. Asking for **latest** is the equivalent of `1` above.
+ 3. **shub://vsoch/hello-world:<tag>@<digest>** is where it get's interesting. A digest is flexible to being the following, in the order of preference:
+  - **hash** the most specific kind of digest is the hash of the file. This is checked for first.
+  - **commit** the next most specific is the commit
+  - **branch** finally, if a matching hash and commit are not found, we fall back to the branch.
+
+Since it's possible to have equivalent commits and branches across images, you are not allowed to ask for either without a tag. For frozen images that might have newer images built since, we recommend to you (and your users if you are an administrator) to ask for them specifically by hash. Now let's review some examples of how to pull and specify a name for a container from Singularity Hub.
 
 ## Naming your Container
-By default, your container will be named with the format `<username>-<container>-<branch>.img`. The file is stored compressed, and decompressed when you pull it. If you anticipate serving multiple versions of your image, you might want a custom name. Singularity Hub supports naming images by hash, commit, or a custom name.
+Singularity Hub supports naming images by hash, commit, or a custom name. We recommend naming by the file hash since a commit can belong to multiple containers, but it's up to your preference and how you use the naming.
+
+### Default Human Friendly Name
+By default, your container will be named with the format `<username>-<container>-<branch>.simg`. This is expected to change (it was an oversight to not update it to include a tag with Singularity 2.4) to represent the branch *and* tag (`<username><container><branch><tag>.simg`).
 
 ### Name by Hash
-To name your image by it's md5sum content hash, you can do the following:
+To name your image by it's md5sum content hash (recommended), you can do the following:
 
 ```
-singularity pull --hash shub://vsoch/hello-world
+singularity pull --hash shub://doc.fish/singularityhub/hello-registry:14.04@1cf54e8f76cab067b821b4c3d5542cb6
 Progress |===================================| 100.0% 
-Done. Container is at: ./0a25c3e72619acd51e9ebe3753c46ec3.img
+Done. Container is at: /home/vanessa/1cf54e8f76cab067b821b4c3d5542cb6.simg
 ```
 
-Is it really the hash?
+Note that the hash `1cf54e8f76cab067b821b4c3d5542cb6` is equivalent to the file name. Is it really the hash?
 
 ```
-md5sum 0a25c3e72619acd51e9ebe3753c46ec3.img
-0a25c3e72619acd51e9ebe3753c46ec3  0a25c3e72619acd51e9ebe3753c46ec3.img
+md5sum 1cf54e8f76cab067b821b4c3d5542cb6.simg 
+1cf54e8f76cab067b821b4c3d5542cb6  1cf54e8f76cab067b821b4c3d5542cb6.simg
+```
+
+If we ask for the same file based on a commit `d7cb6fa8c4f45f6ba589ce6c0c2a78c4e93225ee`, we still get the container with the correct hash:
+
+```
+singularity pull --hash shub://doc.fish/singularityhub/hello-registry:14.04@d7cb6fa8c4f45f6ba589ce6c0c2a78c4e93225ee
+Progress |===================================| 100.0% 
+Done. Container is at: /home/vanessa/1cf54e8f76cab067b821b4c3d5542cb6.simg
 ```
 
 ### Name by Commit
-You can also name by the Github commit, which is nice to go back and find it again.
+You can also name by the Github commit, which is nice to go back and find it again. Note that this command also needs to be updated in Singularity proper, and this command will return the hash instead of the commit (a bug) as of now.
 
 ```
 singularity pull --commit shub://vsoch/hello-world
