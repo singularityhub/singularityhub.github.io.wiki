@@ -77,7 +77,7 @@ Singularity Hub allows some flexibility in asking for containers. It takes the f
 Since it's possible to have equivalent commits and branches across images, you are not allowed to ask for either without a tag. For frozen images that might have newer images built since, we recommend to you (and your users if you are an administrator) to ask for them specifically by hash. Now let's review some examples of how to pull and specify a name for a container from Singularity Hub.
 
 ## Naming your Container
-Singularity Hub supports naming images by hash, commit, or a custom name. We recommend naming by the file hash since a commit can belong to multiple containers, but it's up to your preference and how you use the naming.
+Singularity Hub supports naming images by hash, commit, or a custom name. We recommend naming by the file hash since a commit can belong to multiple containers, but it's up to your preference and how you use the naming. Note that the software needs to be updated to have proper functionality with the new Singularity Hub, and you can see [the pull request](https://github.com/singularityware/singularity/pull/1059) with details for examples.
 
 ### Default Human Friendly Name
 By default, your container will be named with the format `<username>-<container>-<branch>.simg`. This is expected to change (it was an oversight to not update it to include a tag with Singularity 2.4) to represent the branch *and* tag (`<username><container><branch><tag>.simg`).
