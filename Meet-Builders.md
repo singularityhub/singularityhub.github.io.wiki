@@ -7,11 +7,11 @@ ___
 ## Build Options
 With version 1.0, you had one option - to build on each commit or disable entirely. This new version provides several options:
 
-**Automated on Commit**: is the default and previously used option. All commits are assessed for new recipes, and then a new container is built for the commit. Previous containers with the same unique resource identifier (e.g. vsoch/hello-world:pasta) that are not frozen are re-created. New containers are created given a found frozen container. Conflicts with recipe names in the same repository are resolved by the date of the most recent file. You have the ability to re-trigger any build given that a build parameter has been changed (e.g., debug mode on).
+[Automated on Commit](Automated-Build): is the default and previously used option. All commits are assessed for new recipes, and then a new container is built for the commit. Previous containers with the same unique resource identifier (e.g. vsoch/hello-world:pasta) that are not frozen are re-created. New containers are created given a found frozen container. Conflicts with recipe names in the same repository are resolved by the date of the most recent file. You have the ability to re-trigger any build given that a build parameter has been changed (e.g., debug mode on).
 
-**Automated on Deployment**: If you use continuous integration to test and then issue a deployment commit, Singularity Hub (when using this option) will only build containers that have the deployment status. All other commits are ignored.
+[Automated on Deployment](Automated-Deployment): If you use continuous integration to test and then issue a deployment commit, Singularity Hub (when using this option) will only build containers that have the deployment status. All other commits are ignored.
 
-**Manual Trigger**: If you preference is to connect the repository and manually trigger builds, this is now possible. To deploy manually, the automatic building is disabled.
+[Manual Trigger](Manual-Build): If you preference is to connect the repository and manually trigger builds, this is now possible. To deploy manually, the automatic building is disabled.
 
 ## What is a builder?
 A builder is an instance, deployed on demand when it's needed, on Google Cloud.
