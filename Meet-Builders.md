@@ -25,4 +25,4 @@ The instance, for Singularity 2.0, comes with software and libraries essential f
 
 Note that the build is done in an enclosed environment on the host, so you will not have any access to the host. This isolated environment will be available with future releases, and for those interested, for now you can look at it on it's [branch](https://github.com/cclerget/singularity/tree/feature-squashbuild-secbuild) maintained by a talented developer on our team. For the software in the environment, see it's [Singularity Recipe](https://github.com/cclerget/singularity/blob/feature-squashbuild-secbuild/secbuildimg.sh.in#L49).
 
-If you have different needs than our default builders, please [reach out](https://github.com/singularityhub/singularityhub.github.io/issues).
+To specify your builder and other settings discussed, you should edit a collection's [Build Settings](Build-Settings). If you have different needs than our default builders, please [reach out](https://github.com/singularityhub/singularityhub.github.io/issues).
