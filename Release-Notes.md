@@ -4,6 +4,8 @@ This release will follow the official release of Singularity 2.4. Changes includ
 ## Container Collections
 **Singularity recipes** As was requested by many, this new version will support multiple container recipes in a repository. The location of the recipes is not important, but rather, the naming of the files. All files that start with `Singularity` will be found recursively. See [Singularity Recipes](https://github.com/singularityhub/singularityhub.github.io/wiki/Build-A-Container#naming-recipes) for more details.
 
+**Collection Settings** We have a new, consolidated settings page that includes builder settings, branch settings, and collection administration. It's a much more user friendly, and comfortable layout that declutters the collection view and makes things easier to find. See [Build Settings](Build-Settings) for more details.
+
 **Branches**
 Branches are no longer the way to specify a tag. The recommended usage for a branch is to distinguish between development commits and production commits, meaning that Singularity Hub is only instructed to build for your production branch. For example, if I tell Singularity Hub to only build from master (typically production), my pushes to `feature-1` won't be built until merged into master. So as before, you can add and remove branches from building in your container collection, and retrospectively you can easily find the branch that was used with the final container metadata. However, the branch is not relevant for the container's unique resource identifier. In other words, don't expect to serve two equivalently named images from different branches. To avoid confusion, we recommend that you build from fewer branches. Ideally, just build from a single branch: either master or a production branch.
 
@@ -41,10 +43,15 @@ We are proud to announce support from Google for a new Singularity Hub cloud spa
 
 **migration of databases and images in storage** the new Singularity Hub will build more secure, smaller squashfs images, and so we are encouraging users to build images afresh without migrating over old images from storage. For those users that wish to keep collections and old images, a form will be sent out to specify this preference, and the migration done carefully (manually) by @vsoch. Containers that are migrated will have a status of Frozen.
 
-## Tools
+## Tools and Metadata
 
 **Usage and Favorites**
 Metrics are important!  To better track container usage, a complete log of downloads via the API is kept, so you can easily see how many requests have been issued to use your containers. To assess favorites, we now give each collection a star, and as a user you can star your favorite.
+
+**Labels**
+The labels that are defined for your container, along with the environment, are extracted at build time and added to the Singularity Hub database. This means that you can compare labels across different container collections, along with search for terms of interest.
+
+[[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/labels.png]]
 
 **Apps**
 With Singularity 2.4 we introduced [Standard Container Integration Format](http://containers-ftw.org/SCI-F/) apps, or another level of modularity internal to the container to allow for multiple entrypoints and modular environments. Apps are now fully integrated into Singularity Hub, so if you build a container with them, they will be discovered.
