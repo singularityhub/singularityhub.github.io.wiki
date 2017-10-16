@@ -1,3 +1,10 @@
+# Collections
+A collection is a group of image that is built from Singularity Recipes discovered by the robots in a Github repository. One collection correspond to one repository, and may have multiple versions and tags.
+
+[[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/collections/collections.png]]
+
+Let's talk first about the starting unit of operating - writing a Singularity Recipe file.
+
 # The Singularity Recipe
 
 Singularity Hub builds your [Singularity](http://singularity.lbl.gov/) containers from a build specification - a file named "Singularity" that is used to [build a container](http://singularity.lbl.gov/docs-build). We call this recipe the [Singularity Recipe](http://singularity.lbl.gov/docs-recipes). Singularity Hub makes this build process easy, without requiring transferring files or having superuser permissions on your part. You simply need to write a Singularity Recipe, put it in a Github repository, and then connect that repository to your account. Each repository maps to what Singularity calls a Container Collection, and in this collection you can maintain different tagged versions of your container build. Each time that you push, Singularity Hub will scan its contents for updated recipe files, and one or more new containers will be built by our [builders](Meet-Builders). Once the build is done, you can use the Singularity software to [retrieve your containers](http://singularity.lbl.gov/docs-pull) from any command line. Let's take a look at the general workflow for doing this. Here we have a small repository with a Singularity Recipe:
@@ -165,9 +172,7 @@ shub://vsoch/hello-world:gpu@234
 If gpu commit `123` was not frozen, it would completely be replaced by commit `234`. You are free to freeze as many images as you like. Frozen images cannot be edited or changed, as it is an assurance of being just that. Frozen.
 
 ### Customizing and Updating your Builder
-There are a few important variables that you can change the default settings for. When we update the builders on Singularity Hub (for example, when a new version is released) all new collections will use the latest builder, by default. However, collections that are already existing will not be updated automatically, as this may not be your preference. Thus, you will want to select `EDIT BUILDER` (see in the image above) to come to this screen:
-
-[[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/edit_container_builds.png]]
+There are a few important variables that you can change the default settings for. When we update the builders on Singularity Hub (for example, when a new version is released) all new collections will use the latest builder, by default. However, collections that are already existing will not be updated automatically, as this may not be your preference. To edit your builder, you can do so by clicking on the build [Settings](Build-Settings) button in your collection management bar.
 
 Here you can change many options:
 *   **Builder**: By default, we use an Ubuntu 16.04 image with debootstrap and yum installed, and Singularity 2.3. You can change that in this view. We currently provide the builders, and if you find none are suitable, please [submit an issue](https://github.com/singularityhub/singularityhub.github.io/issues/new) and we will figure out a solution right away! 
