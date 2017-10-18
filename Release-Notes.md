@@ -1,5 +1,5 @@
 # Singularity Hub v2.0
-This release will follow the official release of Singularity 2.4. Changes include the following, and we encourage you to [report issues](https://github.com/singularityhub/singularityhub.github.io/issues) when found.
+This release will follow the official release of Singularity 2.4. Thank you to the entire community for ample help and feedback for the new platform. Changes include the following, and we encourage you to [report issues](https://github.com/singularityhub/singularityhub.github.io/issues) when found.
 
 ## Container Collections
 **Singularity recipes** As was requested by many, this new version will support multiple container recipes in a repository. The location of the recipes is not important, but rather, the naming of the files. All files that start with `Singularity` will be found recursively. See [Singularity Recipes](https://github.com/singularityhub/singularityhub.github.io/wiki/Build-A-Container#naming-recipes) for more details.
