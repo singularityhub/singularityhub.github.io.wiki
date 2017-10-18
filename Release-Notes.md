@@ -75,6 +75,14 @@ For example, the image `bauerm97/shubtest` exists on the legacy Singularity Hub,
 Progress |===================================| 100.0% 
 Done. Container is at: bauerm97-shubtest-master.simg
 ```
+If you are using an older version of Singularity to pull, you might have an issue with the format of the manifest used to name the image. For this you can try any of the following:
+
+```
+singularity pull --name baumerma.simg shub://doc.fish/bauerm97/shubtest
+singularity pull --commit shub://doc.fish/bauerm97/shubtest
+singularity pull --hash shub://doc.fish/bauerm97/shubtest
+```
+
 These images will be usable until the end of the calendar year. If you have an image you want transferred to the new Singularity Hub, please [let us know](https://www.github.com/singularityhub/singularityhub.github.io/issues). Legacy images migrated to the new site will maintain their previous Singularity versions, etc.
 
 ## Summary and Minor Details
