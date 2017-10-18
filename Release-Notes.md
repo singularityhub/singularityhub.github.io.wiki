@@ -63,7 +63,19 @@ With Singularity Hub 2.0 we are adding a view to show a robust treemap to compar
 You are still limited to one running build for your collection queue, and five pending and or running jobs. This fits most of our user's use cases, and if you have a need to build at scale we recommend you check out deploying a [Singularity Registry](https://singularityhub.github.io/sregistry).
 
 ## Migrations
-All previous images and metadata are safe, and will be available until the end of the calendar year. We are working on setting up a subdomain for the old server to access previous images. If you don't want to wait for the old server, please [request a migration](https://www.github.com/singularityhub/singularityhub.github.io/issues) of your legacy images to the new site.
+All previous images and metadata are safe, and will be available until the end of the calendar year. The subdomain is [quite a fish](https://www.doc.fish) and you can download and use your previous containers by simply appending the registry (`doc.fish`) first.
+
+```
+shub://<registry>/<namespace>/<repo>
+```
+For example, the image `bauerm97/shubtest` exists on the legacy Singularity Hub, but not the new version. To reference it, I simply add the registry:
+
+```
+`singularity pull shub://doc.fish/bauerm97/shubtest
+Progress |===================================| 100.0% 
+Done. Container is at: bauerm97-shubtest-master.simg
+```
+These images will be usable until the end of the calendar year. If you have an image you want transferred to the new Singularity Hub, please [let us know](https://www.github.com/singularityhub/singularityhub.github.io/issues). Legacy images migrated to the new site will maintain their previous Singularity versions, etc.
 
 ## Summary and Minor Details
 In summary:
