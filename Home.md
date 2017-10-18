@@ -1,7 +1,7 @@
 Welcome to the Singularity Hub Wiki!
 
 ## News
-Singularity 2.4 is released, and we are ready to migrate and looking to [know your preferences](https://goo.gl/forms/YXRuq2bbgFaFUsw13) for containers that you would like migrated. If your preference is for more efficient squashfs images and efficient transfer, then no need to take any action! See the [Release Notes](Release-Notes) and we will notify you when the new version is ready.
+Singularity 2.4 is released, and so is Singularity Hub 2.0! We are finished with (most) migrations, however if you forgot to fill out the form please [post and issue](https://github.com/singularityhub/singularityhub.github.io/issues). See the [Release Notes](Release-Notes) for all the new features for Singularity Hub 2.0, and thank you to the entire community for ample help and feedback for the new platform.
 ___
 
 ## Getting Started
