@@ -8,3 +8,4 @@
    - [Automated Building](Automated-Build)
    - [Manual Build](Manual-Build)
    - [Deployment Build](Deployment-Build)
+ - [Metadata](Metadata)
