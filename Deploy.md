@@ -21,6 +21,29 @@ and then given your `Singularity` Recipe file (above), you would build as follow
 sudo singularity build container.simg Singularity
 ```
 
+## Singularity Global Client
+
+The [Singularity Global Client](https://singularityhub.github.io/sregistry-cli) also has [a client](https://singularityhub.github.io/sregistry-cli/client-hub) to interact with Singularity Hub, and you are also able to search or keep a record of an image, meaning a manifest.
+
+```bash
+sregistry pull vsoch/hello-world
+sregistry search vsoch/hello-world
+sregistry record vsoch/hello-world
+```
+
+and then pipe the image name from your database into a variable
+
+```
+container=$(sregistry get vsoch/hello-world)
+singularity run $container
+```
+or use it directly
+
+```
+singularity run $(sregistry get vsoch/hello-world)
+```
+See the [full documentation](https://singularityhub.github.io/sregistry-cli/client-hub) for more examples.
+
 ## Tags and Branches
 Remember that a single Github repository is called a "Collection," and is associated with multiple container builds, and there can be more than one build per commit if more than one Singularity Recipe are present with different extensions, each indicating a tag:
 
