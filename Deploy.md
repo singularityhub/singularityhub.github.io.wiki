@@ -36,12 +36,15 @@ and then pipe the image name from your database into a variable
 ```
 container=$(sregistry get vsoch/hello-world)
 singularity run $container
+RaawwWWWWWRRRR!!
 ```
 or use it directly
 
 ```
 singularity run $(sregistry get vsoch/hello-world)
+RaawwWWWWWRRRR!!
 ```
+
 See the [full documentation](https://singularityhub.github.io/sregistry-cli/client-hub) for more examples.
 
 ## Tags and Branches
