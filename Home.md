@@ -19,7 +19,7 @@ Singularity Hub is developed at Stanford University with support from Google Clo
 
 
 ## News
-Singularity 2.4 is released, and so is Singularity Hub 2.0! We are finished with (most) migrations, however if you forgot to fill out the form please [post and issue](https://github.com/singularityhub/singularityhub.github.io/issues). See the [Release Notes](Release-Notes) for all the new features for Singularity Hub 2.0, and thank you to the entire community for ample help and feedback for the new platform.
+Singularity 2.5 is released, and so is Singularity Hub 2.1! See the [Release Notes](Release-Notes) for details.
 ___
 
 ## Getting Started
