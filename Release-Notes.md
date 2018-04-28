@@ -1,3 +1,12 @@
+# Singularity Hub v2.1
+The release of Singularity Hub v2.1 coincides with Singularity v2.5 release, and Singularity Python v2.5. Importantly, we have done the following:
+
+ - you will need to update your builders for old collections, under "Settings" in your collection view.
+ - the builder is updated to give you a larger instance by default (100MB) and more cores (2), the n1-standard-2 instance up from n1-standard-1
+ - the interface "snack box" and plots in the container view have been removed.
+
+@vsoch is still testing and will update after that is done. Thanks everyone!
+
 # Singularity Hub v2.0
 This release of [Singularity Hub v2.0](https://www.singularity-hub.org) will follow the official release of Singularity 2.4. Thank you to the entire community for ample help and feedback for the new platform. Changes include the following, and we encourage you to [report issues](https://github.com/singularityhub/singularityhub.github.io/issues) when found.
 
