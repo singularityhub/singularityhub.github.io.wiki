@@ -1,3 +1,15 @@
+## Troubleshooting
+If you are having trouble with a build, you can of course [open an issue](https://github.com/singularityhub/singularityhub.github.io/issues) and @vsoch and the robots will help to the best that they can. If you want to debug your own build, this is very possible! The builders use the secure build image, and you can install it locally with [these two lines](https://github.com/singularityware/singularity-python/blob/master/singularity/build/scripts/singularity-prepare-instance.sh#L55). Then to build locally:
+
+```bash
+sudo singularity build --isolated container.simg Singularity
+```
+A few "pro tips"
+
+ - generally don't install to the /root folder, as this might have issues when the container is executed in user space.
+ - it's best to put all install commands directly in the post section, as opposed to within scripts that are executed from it.
+
+
 ## Why is my container stuck in "waiting"
 When you start and stop builds quickly, such as committing to create a container, and then immediately committing again, the instance sometimes is delayed in coming down, and as a result the (equivalently named) instance is not created. This is a bug that we will fix, and in the meantime if you run into this issue you can cancel a currently running build first and then commit. If you already triggered the error, simply delete the container and build again.
 
