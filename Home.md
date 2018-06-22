@@ -34,8 +34,9 @@ This is the official user guide for [singularity-hub.org](https://singularity-hu
 ## Resources
 - [singularity software](https://singularityware.github.io) is going to be the controller for pulling and otherwise interacting with your images on Singularity Hub.
 - [singularity global client](https://singularityhub.github.io/sregistry-cli) is another option if you want a manager included (a small database to keep track of things).
+- [singularity server](https://singularityhub.github.io/sregistry) is an open source version of Singularity Hub if you want to deploy your own (that you can push to).
+- [Troubleshooting](Troubleshooting)
 - [Terms of Service](http://singularity-hub.org/terms)
-
 
 ___
 
