@@ -91,6 +91,7 @@ git push origin master
 
 Then I would log in to Singularity Hub with my Github account, and [add the repository](https://singularity-hub.org/collections/new). A collection of builds, a Container Collection, is associated with a single repository.
 
+**Important** Your builder has a two hour build limit! After 2 hours, the build will be killed.
 
 [[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/container-build.png]]
 
