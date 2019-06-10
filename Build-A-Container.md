@@ -7,7 +7,7 @@ Let's talk first about the starting unit of operating - writing a Singularity Re
 
 # The Singularity Recipe
 
-Singularity Hub builds your [Singularity](http://singularity.lbl.gov/) containers from a build specification - a file named "Singularity" that is used to [build a container](http://singularity.lbl.gov/docs-build). We call this recipe the [Singularity Recipe](http://singularity.lbl.gov/docs-recipes). Singularity Hub makes this build process easy, without requiring transferring files or having superuser permissions on your part. You simply need to write a Singularity Recipe, put it in a Github repository, and then connect that repository to your account. Each repository maps to what Singularity calls a Container Collection, and in this collection you can maintain different tagged versions of your container build. Each time that you push, Singularity Hub will scan its contents for updated recipe files, and one or more new containers will be built by our [builders](Meet-Builders). Once the build is done, you can use the Singularity software to [retrieve your containers](http://singularity.lbl.gov/docs-pull) from any command line. Let's take a look at the general workflow for doing this. Here we have a small repository with a Singularity Recipe:
+Singularity Hub builds your [Singularity](https://www.sylabs.io/guides/3.2/user-guide/) containers from a build specification - a file named "Singularity" that is used to build a container. We call this recipe the Singularity Recipe. Singularity Hub or your personal Singularity Registry server makes this build process easy, without requiring transferring files or having superuser permissions on your part. You simply need to write a Singularity Recipe, put it in a Github repository, and then connect that repository to your account. Each repository maps to what Singularity calls a Container Collection, and in this collection you can maintain different tagged versions of your container build. Each time that you push, Singularity Hub will scan its contents for updated recipe files, and one or more new containers will be built by (on Singularity Hub, the [builders](Meet-Builders)) or for Singularity Registry Server, Google Cloud Build. Once the build is done, you can use the Singularity software to [pull your containers](https://www.sylabs.io/guides/3.2/user-guide/quick_start.html?highlight=pull#download-pre-built-images) from any command line. Let's take a look at the general workflow for doing this. Here we have a small repository with a Singularity Recipe:
 
 `Singularity`
 ```bash
@@ -89,9 +89,9 @@ git commit -m "Adding Singularity file."
 git push origin master  
 ```
 
-Then I would log in to Singularity Hub with my Github account, and [add the repository](https://singularity-hub.org/collections/new). A collection of builds, a Container Collection, is associated with a single repository.
+Then I would log in to Singularity Hub with my Github account (or a Singularity Registry Server with the `google_build` plugin enabled, and [add the repository](https://singularity-hub.org/collections/new). A collection of builds, a Container Collection, is associated with a single repository.
 
-**Important** Your builder has a two hour build limit! After 2 hours, the build will be killed.
+**Important** For Singularity Hub, your builder has a two hour build limit! After 2 hours, the build will be killed. For Google Cloud build, it depends on how the registry owner configured it.
 
 [[https://github.com/singularityhub/singularityhub.github.io/blob/master/img/container-build.png]]
 
@@ -107,7 +107,8 @@ Singularity 2.4 introduces multiple options for building, in addition to the aut
 Each has different use cases, and you should read about each of the above to know what is best for you. For most users, the Automated Build is preferred, but if you want to do testing on your own first, you might choose Deployment Build. If you want to explicitly select commits and recipes and when to do it, or to go back in time to build a previous container, you will want to enable manual build. You are free to change your building selection at any time.
 
 **What are my limitations for building?**
-We have various security checks to ensure that you are not acting in a way that is deemed malicious. If you do, your collections will be disabled from building. For each collection, we also allow one active build at a time, and a limit of 5 builds you can have in the active and pending queue at a time. If you ever are concerned about a time out or want to try "pinging" your queue, you can click the ["refresh" icon](https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Refresh_font_awesome.svg/512px-Refresh_font_awesome.svg.png) in the container controls. Singularity Hub is a build service provided without charge, and so we strongly recommend that you use it responsibly. Please see our [terms](https://www.singularity-hub.org/terms) for usage.
+
+For Singularity Hub, We have various security checks to ensure that you are not acting in a way that is deemed malicious. If you do, your collections will be disabled from building. For each collection, we also allow one active build at a time, and a limit of 5 builds you can have in the active and pending queue at a time. If you ever are concerned about a time out or want to try "pinging" your queue, you can click the ["refresh" icon](https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Refresh_font_awesome.svg/512px-Refresh_font_awesome.svg.png) in the container controls. Singularity Hub is a build service provided without charge, and so we strongly recommend that you use it responsibly. Please see our [terms](https://www.singularity-hub.org/terms) for usage.
 
 **Where can I learn about the builders?**
 We have a section where you can [meet the builders](Meet-Builders). Generally, you can customize the instance size, and if you want debug output. Since squashfs are flexible and we don't need a size in advance, you shouldn't need to specify an image size.
@@ -142,11 +143,16 @@ shub://singularity-hub.org/vsoch/hello-world:latest@<commit>
 
 but since Singularity Hub (singularity-hub.org) is the default for `<registry>`, you typically don't need to specify it:
 
-```
+```bash
 shub://<username>/<reponame>:<tag>@digest
 shub://vsoch/hello-world:latest@<commit>
 ```
 
+If your Singularity Registry Server is different, just say so!
+
+```bash
+singularity pull shub://containers-ftw.org/vsoch/hello-world
+```
 
 Regardless of how you build, each is available programatically from the command line, and for interactive viewing from the browser:
 
