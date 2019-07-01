@@ -1,12 +1,25 @@
 Welcome to the Singularity Hub Wiki!
 
-## What is Singularity Hub?
+## Frequently Asked Questions
+
+### What is Singularity Hub?
 Singularity Hub is a registry for scientific [linux containers](https://opensource.com/resources/what-are-linux-containers).
 
-## What is a Linux Container?
+### What is a Linux Container?
 A container image is an encapsulated, portable environment that is created to distribute a scientific analysis or a general function. Containers help with reproducibility of such content as they nicely package software and data dependencies, along with libraries that are needed. Thus, the core of Singularity Hub are these Singularity container images, and by way of being on Singularity Hub they can be easily built, updated, referenced with a url for a publication, and shared. This small guide will help you to get started building your containers using Singularity Hub and your Github repositories.
 
-## How does it work?
+### How is Singularity Hub related to Sylabs and Singularity?
+
+[Sylabs](https://sylabs.io) is the company that maintains the open source [Singularity](https://www.github.com/sylabs/singularity) code base, along with providing services for paying customers that use Singularity containers. The creator and maintainer of Singularity Hub was one of the original Singularity (open source software) developers, however she is not affiliated with the company Sylabs. Singularity Hub continues to be maintained by this individual at Stanford University, with generous support from Google Cloud. The two now co-exist peacefully, both passionate about using and supporting users to build Singularity containers. The distinction between Sylabs Library and Singularity Hub (and [Singularity Registry Server](https://www.github.com/singularityhub/sregistry)) comes down to the intended communities that are served. Singularity Hub and Registry is a non-enterprise solution that is catered for research scientists.
+
+### Is Singularity Hub open source
+
+The source code for Singularity Hub is private, however the author has released an open source (somewhat) equivalent in the case that you want to deploy your own registry, [Singularity Registry Server](https://www.github.com/singularityhub/sregistry).
+
+## Getting Started
+
+### How does it work?
+
 You can follow some basic steps to build your scientific containers.
 
    1. create an account on Singularity Hub, authentication is with Github
@@ -14,12 +27,15 @@ You can follow some basic steps to build your scientific containers.
    3. push the Singularity build recipe (a text file specification to build your image called `Singularity`) to the repository to trigger the build
    - Singularity-Hub will be notified of the push via the webhook, and the build recipe file will be version controlled via the Github commit. This repo url, commit id, storage location, and some secrets are then sent to Singularity Hub builders.
    - the container is built on the cloud, and when finished, is accessible programatically from the Singularity command line client, or the [Singularity Global client](https://singularityhub.github.io/sregistry-cli).
+   - By default, we only listen for changes to the master branch. To enable other branches, you need to add them in your Collection settings.
 
 Singularity Hub is developed at Stanford University with support from Google Cloud. Thank you!
 
 
 ## News
 Singularity 2.5 is released, and so is Singularity Hub 2.1! See the [Release Notes](Release-Notes) for details.
+We are collecting feedback for a potential update to Singularity Hub. [Please provide it here](https://forms.gle/ABEtT17esnMjkBx6A).
+
 ___
 
 ## Getting Started
